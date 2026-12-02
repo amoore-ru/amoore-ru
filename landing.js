@@ -12,7 +12,7 @@
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
-  var VERSION = window.AMOORE_VERSION || '6.2.0';
+  var VERSION = window.AMOORE_VERSION || '6.3.0';
 
   // ------------------------------------------------------------------ версия в подвале и модалке
   Array.prototype.forEach.call(document.querySelectorAll('[data-amoore-version]'), function (n) {
@@ -335,42 +335,7 @@
 })();
 
 
-// ---------------------------------------------------------------------- v5.2: колокольчик уведомлений (блок 16)
-(function bell() {
-  var btn = document.querySelector('[data-ux-bell]'); if (!btn) return;
-  var dot = btn.querySelector('.ux-bell-dot'), panel = null, sb = null;
-  function mk(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-  async function load() {
-    var id = window.amooreID; if (!id) return;
-    var u = null; try { u = await id.getProfile(); } catch (e) {} if (!u) { btn.hidden = true; return; }
-    sb = id.sb; btn.hidden = false;
-    var r = await sb.from('notifications').select('id,title,body,link,read_at,created_at').order('created_at', { ascending: false }).limit(10);
-    var rows = (r && r.data) || [], unread = rows.filter(function (x) { return !x.read_at; });
-    dot.hidden = !unread.length; btn.setAttribute('aria-label', unread.length ? 'Уведомления: ' + unread.length + ' новых' : 'Уведомления');
-    btn._rows = rows;
-  }
-  function close() { if (panel) { panel.remove(); panel = null; } }
-  btn.addEventListener('click', function (e) {
-    e.stopPropagation(); if (panel) return close();
-    var rows = btn._rows || []; panel = mk('div', 'ux-bell-panel glass'); panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Уведомления');
-    if (!rows.length) panel.appendChild(mk('p', 'muted', 'Пока нет уведомлений'));
-    rows.forEach(function (x) {
-      var it = mk('div', 'ux-bell-item' + (x.read_at ? '' : ' unread')); it.appendChild(mk('strong', '', x.title)); if (x.body) it.appendChild(mk('span', '', x.body));
-      if (x.link && /^#[a-z0-9\/_-]*$/i.test(x.link)) it.addEventListener('click', function () { location.hash = x.link; close(); });
-      panel.appendChild(it);
-    });
-    if (rows.some(function (x) { return !x.read_at; })) {
-      var rd = mk('button', 'chip-tab', 'Отметить прочитанным'); rd.type = 'button';
-      rd.addEventListener('click', function () { sb.from('notifications').update({ read_at: new Date().toISOString() }).is('read_at', null).then(function () { dot.hidden = true; close(); load(); }); });
-      panel.appendChild(rd);
-    }
-    btn.parentNode.appendChild(panel);
-  });
-  document.addEventListener('click', function (e) { if (panel && !panel.contains(e.target)) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  document.addEventListener('amoore:id-ready', load); document.addEventListener('amoore:profile', function () { if (!btn._loaded) { btn._loaded = true; load(); } });
-  setTimeout(load, 1200);
-})();
+// v6.3: колокольчик уведомлений теперь общий — живёт в amoore-ux.js (лендинг, Студия; в amoore Core — свой, оформлен тем же слоем темы).
 
 // v6.2: круглая Лупа слева внизу открывает модалку поиска людей (amoore ID). Командная палитра остаётся на Ctrl/⌘ + K.
 (function () {
