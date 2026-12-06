@@ -12,7 +12,7 @@
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
-  var VERSION = window.AMOORE_VERSION || '6.3.0';
+  var VERSION = window.AMOORE_VERSION || '6.3.2';
 
   // ------------------------------------------------------------------ версия в подвале и модалке
   Array.prototype.forEach.call(document.querySelectorAll('[data-amoore-version]'), function (n) {
@@ -337,11 +337,4 @@
 
 // v6.3: колокольчик уведомлений теперь общий — живёт в amoore-ux.js (лендинг, Студия; в amoore Core — свой, оформлен тем же слоем темы).
 
-// v6.2: круглая Лупа слева внизу открывает модалку поиска людей (amoore ID). Командная палитра остаётся на Ctrl/⌘ + K.
-(function () {
-  var b = document.getElementById('pill-search'); if (!b) return;
-  b.addEventListener('click', function () {
-    if (window.amooreID && typeof window.amooreID.openPeopleSearch === 'function') window.amooreID.openPeopleSearch();
-    else document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
-  });
-})();
+// v6.3.2: Лупа слева внизу открывает общую модалку поиска (amoore-cmdk.js: разделы, люди, сайты, тема).
