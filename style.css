@@ -1269,7 +1269,7 @@ html {
 body {
   min-height: 100%;
   min-height: 100dvh;
-  overscroll-behavior-y: none;
+  overscroll-behavior-y: auto;
   -webkit-tap-highlight-color: transparent;
 }
 /* Avoid 100vh jumps with Safari chrome */
