@@ -12,7 +12,7 @@
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
-  var VERSION = window.AMOORE_VERSION || '6.3.2';
+  var VERSION = window.AMOORE_VERSION || '6.4.0';
 
   // ------------------------------------------------------------------ версия в подвале и модалке
   Array.prototype.forEach.call(document.querySelectorAll('[data-amoore-version]'), function (n) {
@@ -337,4 +337,4 @@
 
 // v6.3: колокольчик уведомлений теперь общий — живёт в amoore-ux.js (лендинг, Студия; в amoore Core — свой, оформлен тем же слоем темы).
 
-// v6.3.2: Лупа слева внизу открывает общую модалку поиска (amoore-cmdk.js: разделы, люди, сайты, тема).
+// v6.4.0: Лупа слева внизу открывает общую модалку поиска (amoore-cmdk.js: разделы, люди, сайты, тема).

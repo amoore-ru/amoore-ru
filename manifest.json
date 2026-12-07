@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
   "lang": "ru",
   "dir": "ltr",
   "categories": [
@@ -22,25 +22,25 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "icons/icon-192.6e64985a.png",
+      "src": "icons/icon-192.45a471a6.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.60d51745.png",
+      "src": "icons/icon-512.955d9fda.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/maskable-192.a105df44.png",
+      "src": "icons/maskable-192.d3e259bc.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icons/maskable-512.c51efd41.png",
+      "src": "icons/maskable-512.ad7a330c.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
