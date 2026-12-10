@@ -12,7 +12,7 @@
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
-  var VERSION = window.AMOORE_VERSION || '6.4.0';
+  var VERSION = window.AMOORE_VERSION || '6.5.1';
 
   // ------------------------------------------------------------------ версия в подвале и модалке
   Array.prototype.forEach.call(document.querySelectorAll('[data-amoore-version]'), function (n) {
@@ -217,7 +217,7 @@
       if ($('lead-hp') && $('lead-hp').value) { say('Спасибо! Мы скоро напишем.', 'ok'); form.reset(); return; }
 
       if (name.length < 2) { say('Введите имя (минимум 2 символа).', 'err'); $('lead-name').focus(); return; }
-      if (!validContact(contact)) { say('Укажите Телеграм (@ник), телефон или email.', 'err'); $('lead-contact').focus(); return; }
+      if (!validContact(contact)) { say('Укажите Telegram (@ник), телефон или email.', 'err'); $('lead-contact').focus(); return; }
 
       try {
         var last = +localStorage.getItem(THROTTLE_KEY) || 0;
@@ -234,7 +234,7 @@
       if (res.ok) {
         try { localStorage.setItem(THROTTLE_KEY, String(Date.now())); } catch (x) {}
         btn.textContent = 'Отправлено ✓';
-        say('Спасибо! Заявка получена — мы скоро напишем в Телеграм.', 'ok');
+        say('Спасибо! Заявка получена — мы скоро напишем в Telegram.', 'ok');
         form.reset();
         setTimeout(function () { btn.textContent = label; }, 3500);
       } else {
@@ -244,7 +244,7 @@
         var hint = res.status === 401 || res.status === 403 ? 'Форма временно недоступна.'
           : res.status === 404 ? 'Форма ещё не подключена.'
           : 'Не удалось отправить.';
-        say(hint + ' Напишите нам в Телеграм: @asoave_bot', 'err');
+        say(hint + ' Напишите нам в Telegram: @asoave_bot', 'err');
       }
     });
   })();

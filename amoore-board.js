@@ -8,7 +8,7 @@
     rows.forEach(function (r, i) {
       var li = document.createElement('li'), a = document.createElement('a'), n = document.createElement('span'), p = document.createElement('b');
       a.href = '/#u/' + encodeURIComponent(r.username || ''); a.textContent = r.display_name || r.username || 'Без имени';
-      n.className = 'board-n'; n.textContent = String(i + 1); p.textContent = (r.points || 0) + ' ⭐';
+      n.className = 'board-n'; n.textContent = String(i + 1); p.textContent = (r.points || 0) + ' б.';
       li.appendChild(n); li.appendChild(a); li.appendChild(p); list.appendChild(li);
     });
   }
