@@ -12,7 +12,7 @@
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
-  var VERSION = window.AMOORE_VERSION || '6.5.2';
+  var VERSION = window.AMOORE_VERSION || '6.6.0';
 
   // ------------------------------------------------------------------ версия в подвале и модалке
   Array.prototype.forEach.call(document.querySelectorAll('[data-amoore-version]'), function (n) {
@@ -87,9 +87,9 @@
       var host = $('profile-host'), guest = $('profile-guest'); if (!host || !guest) return;
       var id = await waitID(), session = null;
       if (id) { try { session = (await id.sb.auth.getSession()).data.session; } catch (e) {} }
-      if (!session) { host.hidden = true; guest.hidden = false; return; }
+      if (!session) { guest.hidden = false; host.hidden = !id; if (id) await id.renderProfile(host, 'system'); return; }
       guest.hidden = true; host.hidden = false;
-      try { await id.renderProfile(host, profileTabs[sub] || 'profile'); } catch (e) { host.textContent = 'Не удалось загрузить профиль. Попробуйте позже.'; }
+      try { await id.renderProfile(host, profileTabs[sub] || 'system'); } catch (e) { host.textContent = 'Не удалось загрузить профиль. Попробуйте позже.'; }
     }
     if ($('profile-login')) $('profile-login').addEventListener('click', function () { waitID().then(function (id) { if (id) id.openLogin(); }); });
     document.addEventListener('amoore:id-ready', function () { if (current === 'profile') paintProfile(parse(location.hash).sub); });

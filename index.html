@@ -61,10 +61,11 @@
   <meta name="amoore-vapid-public-key" content="">
   <noscript><style>.spa-view{display:block!important}.spa-tabbar{display:none!important}</style></noscript>
 
-  <script src="amoore-ux.js?v=6.5.2"></script>
+  <script src="amoore-ux.js?v=7.0.0-n2"></script>
 
-  <link rel="stylesheet" href="style.css?v=6.5.2">
-  <link rel="stylesheet" href="amoore-theme.css?v=6.5.2">
+  <link rel="stylesheet" href="style.css?v=7.0.0">
+  <link rel="stylesheet" href="amoore-theme.css?v=7.0.0">
+<link rel="stylesheet" href="amoore-premium.css?v=7.0.0-x">
 </head>
 
 <body class="pill-shell">
@@ -83,9 +84,9 @@
       </div>
       <div class="ux-panel" id="ux-panel">
         <nav class="ux-nav" id="ux-nav" aria-label="Навигация">
-          <a class="ux-tab" href="#home" data-spa-tab="home">Главная</a>
-          <a class="ux-tab" href="#news" data-spa-tab="news">Новости</a>
-          <a class="ux-tab" href="#profile" data-spa-tab="profile" aria-label="Профиль и настройки">Профиль</a>
+          <a class="ux-tab" href="#home" data-spa-tab="home" title="Главная">Главная</a>
+          <a class="ux-tab" href="#news" data-spa-tab="news" title="Новости">Новости</a>
+          <a class="ux-tab" href="#profile" data-spa-tab="profile" aria-label="Профиль и настройки" title="Профиль">Профиль</a>
         </nav>
         <div class="ux-more" id="ux-more" hidden aria-hidden="true"><a class="ux-tab" href="#chat" data-spa-tab="chat">Чат</a><a class="ux-tab" href="#ecosystem" data-spa-tab="ecosystem">Экосистема</a></div>
         <div class="ux-mobile-extra" id="ux-mobile-extra">
@@ -93,7 +94,7 @@
           <div class="ux-extra-qr"><img src="images/qr-code.webp" alt="QR-код бота amoore в Telegram" width="96" height="96" loading="lazy" decoding="async"><span>Отсканируй в Telegram</span></div>
         </div>
         <div class="ux-group">
-          <a class="ux-icon-btn ux-settings-link" data-ux-settings href="https://amoore-dev.pages.dev/#settings" title="Настройки" aria-label="Настройки" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+          <a class="ux-icon-btn ux-settings-link" data-ux-settings href="https://core.amoore.cc.cd/#settings" title="Настройки" aria-label="Настройки" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
           <div class="ux-user" data-ux-user hidden><span class="ux-avatar" data-ux-avatar aria-hidden="true"></span><span class="ux-user-name" data-ux-user-name></span></div>
           <button type="button" class="ux-logout" data-ux-logout id="logout-btn" hidden>Выйти</button>
         </div>
@@ -113,7 +114,7 @@
     <div class="hero-eco-head">
       <div class="hero-badge">Единая цифровая экосистема</div>
       <h1>Одна <em>amoore</em> — весь ваш цифровой мир</h1>
-      <p class="hero-lead">Искусственный интеллект, студия сайтов, мощный лендинг и единый аккаунт — всё работает вместе и открывается одним входом.</p>
+      <p class="hero-lead">ИИ, студия сайтов и единый аккаунт. Один вход для всего.</p>
     </div>
     <div class="bento" role="list">
       <a class="bento-tile bento-ai glass-card" role="listitem" href="#ecosystem">
@@ -121,7 +122,7 @@
         <h3>amoore AI</h3>
         <p>Эмпатичный ИИ-собеседник в Telegram с памятью и характером.</p>
       </a>
-      <a class="bento-tile glass-card" role="listitem" href="https://amoore-studio.pages.dev/" target="_blank" rel="noopener">
+      <a class="bento-tile glass-card" role="listitem" href="https://studio.amoore.cc.cd/" target="_blank" rel="noopener">
         <span class="bento-ico" aria-hidden="true"><i class="nx-mark nx-mark-studio"></i></span>
         <h3>amoore studio</h3>
         <p>Визуальный конструктор сайтов с генерацией контента.</p>
@@ -142,7 +143,7 @@
   <section class="section reveal" id="meet">
     <div class="section-label">Масштаб</div>
     <h2>Знакомьтесь с amoore</h2>
-    <p class="section-lead">amoore AI — ИИ в Telegram, который общается, помогает и следит за порядком в чатах. Вокруг неё выросла целая экосистема.</p>
+    <p class="section-lead">С amoore AI в Telegram началась вся экосистема.</p>
     <div class="eco-grid">
       <div class="eco-card glass-card"><span class="eco-card-icon" aria-hidden="true"><i class="nx-mark nx-mark-ai"></i></span><span class="eco-card-body"><h3>amoore AI</h3><p>Амора — эмпатичный ИИ-собеседник: общается в Telegram и на сайте, помогает и следит за порядком в чатах.</p></span></div>
       <div class="eco-card glass-card"><span class="eco-card-icon" aria-hidden="true"><i class="nx-mark nx-mark-studio"></i></span><span class="eco-card-body"><h3>amoore studio</h3><p>Создавайте сайты из шаблонов, правьте визуально, генерируйте тексты с ИИ и публикуйте на GitHub Pages.</p></span></div>
@@ -155,7 +156,7 @@
 <div class="section-label">Возможности</div>
     <h2>Что умеет amoore</h2>
     <p class="section-lead">
-      Не просто чат-бот — компаньон для личных переписок и групп.
+      Для личных переписок и групп.
     </p>
 
     <div class="feat-grid">
@@ -375,7 +376,7 @@
         <span class="eco-card-body"><h3>amoore</h3><p>Главный сайт: новости, демо-чат и информация о боте.</p></span>
         <span class="eco-arrow" aria-hidden="true">→</span>
       </a>
-      <a class="eco-card glass-card reveal reveal-delay-1" href="https://amoore-studio.pages.dev/" target="_blank" rel="noopener">
+      <a class="eco-card glass-card reveal reveal-delay-1" href="https://studio.amoore.cc.cd/" target="_blank" rel="noopener">
         <span class="eco-card-icon" aria-hidden="true"><i class="nx-mark nx-mark-studio"></i></span>
         <span class="eco-card-body"><h3>amoore studio</h3><p>Конструктор сайтов: создавай и публикуй проекты в один клик.</p></span>
         <span class="eco-arrow" aria-hidden="true">→</span>
@@ -415,7 +416,7 @@
     <p>
       <a href="https://t.me/asoave_bot" target="_blank" rel="noopener">@asoave_bot</a>
       ·
-      <a href="https://amoore-studio.pages.dev/" target="_blank" rel="noopener">Studio</a>
+      <a href="https://studio.amoore.cc.cd/" target="_blank" rel="noopener">Studio</a>
     </p>
     <p class="footer-version">
       <button type="button" class="version-btn" id="version-btn" aria-haspopup="dialog">Версия <span data-amoore-version>v6</span> · история обновлений</button>
@@ -1063,13 +1064,14 @@
 <script>(function(){var m=location.hash.replace(/^#\/?/,'').split('/')[0],a=/^u$/.test(m)?'user':document.getElementById('view-'+m)?m:null;if(!a&&m&&!/[=&]/.test(m)){var e=document.getElementById(m);a=e&&e.closest&&e.closest('.spa-view')?e.closest('.spa-view').dataset.view:null}if(a&&a!=='home'){var c=document.querySelector('.spa-view.is-active');if(c)c.classList.remove('is-active');document.getElementById('view-'+a).classList.add('is-active')}})();</script>
 <script>window.AMOORE_SITE_ID = 'landing';</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="amoore-core.js?v=6.5.2"></script>
-<script src="amoore-id.js?v=6.5.2"></script>
-<script src="amoore-pwa.js?v=6.5.2" defer></script>
-<script src="amoore-cmdk.js?v=6.5.2" defer></script>
-<script src="amoore-live.js?v=6.5.2" defer></script>
+<script src="amoore-core.js?v=7.0.0"></script>
+<script src="amoore-id.js?v=7.0.0"></script>
+<script src="amoore-pwa.js?v=7.0.0" defer></script>
+<script src="amoore-cmdk.js?v=7.0.0" defer></script>
+<script src="amoore-live.js?v=7.0.0" defer></script>
 <script>window.addEventListener("DOMContentLoaded",function(){if(!window.amooreID)return;var p=amooreID.boot({site:"landing"}),f=function(){document.dispatchEvent(new Event("amoore:id-ready"));};p&&p.then?p.then(f,f):f();});</script>
-<script src="amoore-board.js?v=6.5.2" defer></script>
-<script src="landing.js?v=6.5.2" defer></script>
+<script src="amoore-board.js?v=7.0.0" defer></script>
+<script src="landing.js?v=7.0.0" defer></script>
+<script src="amoore-newyear.js?v=7.0.0-n2" data-site="amoore-ru" defer></script>
 </body>
 </html>

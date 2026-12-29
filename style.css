@@ -16,7 +16,7 @@
   --muted: #1a1a1a;
   --line: #e2dee9;
   --accent: #d4af37;
-  --accent-soft: #ebe7ff;
+  --accent-soft: #f3f3f3;
   --accent-hover: #d4af37;
   --purple-deep: #2a2410;
   --dark: #0a0a0a;
@@ -40,7 +40,7 @@
   :root:not([data-theme="light"]) {
     --bg: #0A0A0A;
     --bg-elevated: #121212;
-    --ink: #eef0f7;
+    --ink: #f2f2f2;
     --muted: #8b90a5;
     --line: #1a1a1a;
     --accent: #d4af37;
@@ -64,7 +64,7 @@
 :root[data-theme="dark"]{
   --bg: #0A0A0A;
   --bg-elevated: #121212;
-  --ink: #eef0f7;
+  --ink: #f2f2f2;
   --muted: #8b90a5;
   --line: #1a1a1a;
   --accent: #d4af37;
@@ -1643,7 +1643,7 @@ body {
 .btn,
 .toggle,
 .news-item {transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s ease,filter .2s ease}button:active,.btn:active{transform:scale(.97)}@media(hover:hover){.news-item:hover {transform:translateY(-4px);box-shadow:0 16px 40px rgba(15,15,15,.12)}}.skeleton,.news-skeleton{display:block;border-radius:12px;background:linear-gradient(90deg,rgba(130,130,145,.10),rgba(130,130,145,.20),rgba(130,130,145,.10));background-size:200% 100%;animation:amoore-shimmer 1.35s ease-in-out infinite}.news-skeleton{padding:18px;margin:10px 0;min-height:112px}.news-skeleton i,.news-skeleton b,.news-skeleton span{display:block;height:10px;border-radius:8px;background:rgba(130,130,145,.16);margin:8px 0}.news-skeleton i{width:22%}.news-skeleton b{width:58%;height:16px}.news-skeleton span{width:88%}@keyframes amoore-shimmer{to{background-position:-200% 0}}.live-chat-tg:hover {
-  box-shadow:0 0 0 5px rgba(42,171,238,.12),0 0 28px rgba(42,171,238,.35);
+  box-shadow:0 0 0 5px rgba(215,180,65,.12),0 0 28px rgba(215,180,65,.35);
   filter:brightness(1.08);
 }.live-chat-tg:hover:before{animation:amoore-telegram-wiggle .55s ease-in-out}@keyframes amoore-telegram-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-13deg)}75%{transform:rotate(13deg)}}input,textarea,select{font-size:calc(16px * var(--fs, 1))}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.main {padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 
