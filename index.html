@@ -58,7 +58,7 @@
 
   <link rel="preconnect" href="https://wogouiecoigzmxqccnsk.supabase.co" crossorigin>
   <link rel="prefetch" as="image" href="images/qr-code.webp">
-  <meta name="amoore-vapid-public-key" content="">
+  <meta name="amoore-vapid-public-key" content="BI2580jJHmxRP8Y-TnCEyRWVhBlDzFCe84fUofKEJjxr0PXrpvKYy0DznFjZLn6aCGgWwDFNUFtdh2gGuY71Hgk">
   <noscript><style>.spa-view{display:block!important}.spa-tabbar{display:none!important}</style></noscript>
 
   <script src="amoore-ux.js?v=7.1.0-n4"></script>
@@ -127,7 +127,7 @@
 <style>
 #view-home .h-hero{display:grid;gap:40px;align-items:center;max-width:1080px;margin:0 auto;padding:32px 16px 72px}
 @media(min-width:900px){#view-home .h-hero{grid-template-columns:1.1fr .9fr;min-height:calc(100svh - 40px);padding-block:40px}}
-#view-home h1{font-size:clamp(48px,7vw,84px)!important;line-height:.98!important;letter-spacing:-.045em;margin:0 0 24px;text-align:left}
+#view-home h1{overflow-wrap:normal!important;word-break:keep-all!important;hyphens:none!important;font-size:clamp(44px,5.6vw,80px)!important;line-height:.98!important;letter-spacing:-.045em;margin:0 0 24px;text-align:left}
 #view-home .h-copy p{font-size:19px;line-height:1.45;max-width:30ch;opacity:.7;margin:0 0 32px}
 #view-home .h-cta{display:flex;flex-wrap:wrap;gap:12px}
 #view-home .h-cta a{padding:16px 28px;border-radius:999px;border:1px solid #8886;color:inherit;text-decoration:none;font-weight:700}
@@ -135,7 +135,7 @@
 #view-home .h-phone{display:flex;flex-direction:column;height:520px;padding:12px;border-radius:44px;border:1px solid #8884;background:radial-gradient(120% 70% at 50% 110%,#d4af3740,#0000 70%),#8881}
 #view-home .h-phone input{position:absolute;opacity:0}
 #view-home .h-seg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:999px;background:#8882}
-#view-home .h-seg label{display:block;width:100%;margin:0;box-sizing:border-box;padding:10px 0;text-align:center;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer}
+#view-home .h-seg label{white-space:nowrap;line-height:20px;font-size:13px!important;display:block;width:100%;margin:0;box-sizing:border-box;padding:10px 0;text-align:center;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer}
 #view-home .h-talk{display:none;flex:1;flex-direction:column;justify-content:flex-end;gap:8px;padding:8px}
 #view-home .h-talk p{margin:0;max-width:82%;padding:12px 16px;border-radius:22px;font-size:15px;line-height:1.4;animation:h-in .4s var(--d) both cubic-bezier(.2,.8,.2,1)}
 #view-home .me{align-self:flex-end;background:#d4af37;color:#000;border-bottom-right-radius:6px}
@@ -153,6 +153,7 @@
 #view-home .h-can ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
 #view-home .h-can li{padding:12px 20px;border-radius:999px;border:1px solid #8884}
 @media(prefers-reduced-motion:reduce){#view-home .h-talk p{animation:none}}
+.aid-card .aid-tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}.aid-card .aid-tabs>*{flex:0 0 auto}
 </style>
 <section class="section reveal" id="commands">
 <div class="section-label">Команды</div>
@@ -1034,6 +1035,6 @@
 <script>window.addEventListener("DOMContentLoaded",function(){if(!window.amooreID)return;var p=amooreID.boot({site:"landing"}),f=function(){document.dispatchEvent(new Event("amoore:id-ready"));};p&&p.then?p.then(f,f):f();});</script>
 <script src="amoore-board.js?v=7.0.0" defer></script>
 <script src="landing.js?v=7.0.0" defer></script>
-<script src="amoore-newyear.js?v=7.1.0-d" data-site="amoore-ru" defer></script><script src="amoore-tabbar.js?v=7.1.0-d" defer></script>
+<script src="amoore-newyear.js?v=7.1.0-e" data-site="amoore-ru" defer></script><script src="amoore-tabbar.js?v=7.1.0-e" defer></script>
 </body>
 </html>
