@@ -5,7 +5,7 @@ var sb=supabase.createClient('https://wogouiecoigzmxqccnsk.supabase.co','sb_publ
 async function go(){
  if(busy)return;busy=true;
  var s=(await sb.auth.getSession()).data.session;
- if(!s){msg.textContent='Войдите в Amoore ID, затем вернитесь на эту вкладку.';link.hidden=false;busy=false;return}
+ if(!s){msg.textContent='Войдите в amoore ID, затем вернитесь на эту вкладку.';link.hidden=false;busy=false;return}
  var r=await sb.rpc('sso_issue',{p_target:TO});
  if(r.error){msg.textContent='Вход не удался. Обновите страницу.';busy=false;return}
  location.replace(CHAT+'#sso='+r.data);
