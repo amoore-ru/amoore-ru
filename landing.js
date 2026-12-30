@@ -338,3 +338,39 @@
 // v6.3: колокольчик уведомлений теперь общий — живёт в amoore-ux.js (лендинг, Студия; в amoore Core — свой, оформлен тем же слоем темы).
 
 // v6.4.0: Лупа слева внизу открывает общую модалку поиска (amoore-cmdk.js: разделы, люди, сайты, тема).
+
+/* Профиль человека по образцу Telegram */
+(function () {
+var IC = { sub: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-8 15-8 16 0M19 4v6M16 7h6', ok: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-8 15-8 16 0M16 7l2 2 4-4', tg: 'M21 4 3 11l6 2 2 6 3-4 5 4z', share: 'M12 15V3M8 7l4-4 4 4M5 11v10h14V11', find: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5' };
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+function build(head) {
+  head.dataset.tg = '1';
+  var host = head.parentNode, info = head.querySelector('.user-head-info'), body = host.querySelector('.user-body'); if (!info || !body) return;
+  var home = [].slice.call(host.parentNode.querySelectorAll('a,button')).filter(function (b) { return b.textContent.indexOf('На главную') > -1; })[0];
+  var back = el('button', 'tgp-back', '‹'); back.type = 'button'; back.setAttribute('aria-label', 'Назад');
+  back.onclick = function () { if (home) home.click(); else location.hash = ''; };
+  if (home) home.style.display = 'none';
+  host.insertBefore(back, host.firstChild);
+  var av = head.querySelector('.user-av'); if (av) { av.removeAttribute('aria-hidden'); av.setAttribute('role', 'button'); av.setAttribute('aria-label', 'Увеличить фото'); av.tabIndex = 0; av.onkeydown = function (e) { if (e.key === 'Enter') av.click(); }; av.onclick = function () { head.classList.toggle('tgp-full'); }; }
+  var bar = el('div', 'tgp-acts'), follow = head.querySelector('.user-actions button'), tg = head.querySelector('.user-tg');
+  function act(icon, label, fn) { var b = el('button'); b.type = 'button'; b.innerHTML = '<i><svg viewBox="0 0 24 24"><path d="' + IC[icon] + '"/></svg></i>'; b.appendChild(el('span', '', label)); b.onclick = fn; bar.appendChild(b); return b; }
+  if (follow) {
+    var fb = act('sub', 'подписаться', function () { follow.click(); });
+    var sync = function () { var on = /подписаны|отписаться/i.test(follow.textContent); fb.querySelector('path').setAttribute('d', IC[on ? 'ok' : 'sub']); fb.querySelector('span').textContent = on ? 'вы с ним' : 'подписаться'; fb.setAttribute('aria-pressed', on); };
+    new MutationObserver(sync).observe(follow, { childList: true, characterData: true, subtree: true }); sync();
+  }
+  if (tg) act('tg', 'написать', function () { window.open(tg.href, '_blank', 'noopener'); });
+  var sh = act('share', 'поделиться', function () {
+    if (navigator.share) navigator.share({ url: location.href }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { sh.querySelector('span').textContent = 'скопировано'; });
+  });
+  if (window.amooreID && amooreID.openPeopleSearch) act('find', 'поиск', function () { amooreID.openPeopleSearch(); });
+  var acts = head.querySelector('.user-actions'); if (acts) acts.style.setProperty('display', 'none', 'important');
+  head.appendChild(bar);
+  function row(label, value, before) { var p = el('p', 'tgp-row'); p.appendChild(el('small', '', label)); p.appendChild(el('span', '', value)); body.insertBefore(p, before || null); }
+  var first = body.firstChild, handle = head.querySelector('.user-handle'), stats = head.querySelector('.user-stats');
+  if (handle) { row('имя пользователя', handle.textContent, first); handle.style.display = 'none'; }
+  if (stats) { stats.textContent.split('·').forEach(function (s) { var m = /^\s*(.+?):\s*(.+?)\s*$/.exec(s); if (m) row(m[1].toLowerCase(), m[2], first); }); stats.style.display = 'none'; }
+}
+new MutationObserver(function () { var h = document.querySelector('.user-head:not([data-tg])'); if (h) build(h); }).observe(document.body, { childList: true, subtree: true });
+})();
