@@ -66,7 +66,13 @@
   <link rel="stylesheet" href="style.css?v=7.0.0">
   <link rel="stylesheet" href="amoore-theme.css?v=7.0.0">
 <link rel="stylesheet" href="amoore-premium.css?v=7.1.0-fix4">
-<link rel="stylesheet" href="amoore-tabbar.css?v=7.1.0-fix12">
+<link rel="stylesheet" href="amoore-tabbar.css?v=7.1.0-fix14">
+<style>
+/* главная во всю ширину: портрет, альбомная, десктоп */
+@media(max-width:767px){html body main#spa:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-left:max(8px,env(safe-area-inset-left,0px))!important;padding-right:max(8px,env(safe-area-inset-right,0px))!important}html body #view-home,html body #view-home .h-hero{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}}
+@media(min-width:768px){html body main#spa:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:1500px!important;width:100%!important;padding-left:12px!important;padding-right:12px!important}html body #view-home .h-hero{max-width:none!important;width:100%!important;padding-left:0!important;padding-right:0!important}}
+@media(orientation:landscape) and (min-width:640px) and (max-height:600px){html body #view-home .h-hero{display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px!important;align-items:start}}
+</style>
 </head>
 
 <body class="pill-shell">
@@ -1029,14 +1035,14 @@
 <script>window.AMOORE_SITE_ID = 'landing';</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="amoore-core.js?v=7.1.0-p"></script>
-<script src="amoore-id.js?v=7.1.0-fix12"></script>
+<script src="amoore-id.js?v=7.1.0-fix14"></script>
 <script src="amoore-pwa.js?v=7.0.0" defer></script>
-<script src="amoore-cmdk.js?v=7.1.0-fix12" defer></script>
+<script src="amoore-cmdk.js?v=7.1.0-fix14" defer></script>
 <script src="amoore-live.js?v=7.0.0" defer></script>
 <script>window.addEventListener("DOMContentLoaded",function(){if(!window.amooreID)return;var p=amooreID.boot({site:"landing"}),f=function(){document.dispatchEvent(new Event("amoore:id-ready"));};p&&p.then?p.then(f,f):f();});</script>
 <script src="amoore-board.js?v=7.0.0" defer></script>
-<script src="landing.js?v=7.1.0-fix12" defer></script>
-<script src="amoore-newyear.js?v=7.1.0-fix12" data-site="amoore-ru" defer></script><script src="amoore-tabbar.js?v=7.1.0-fix12" defer></script>
-<script src="amoore-glass.js?v=7.1.0-fix12" defer></script>
+<script src="landing.js?v=7.1.0-fix14" defer></script>
+<script src="amoore-newyear.js?v=7.1.0-fix14" data-site="amoore-ru" defer></script><script src="amoore-tabbar.js?v=7.1.0-fix14" defer></script>
+<script src="amoore-glass.js?v=7.1.0-fix14" defer></script>
 </body>
 </html>
