@@ -87,9 +87,9 @@
       var host = $('profile-host'), guest = $('profile-guest'); if (!host || !guest) return;
       var id = await waitID(), session = null;
       if (id) { try { session = (await id.sb.auth.getSession()).data.session; } catch (e) {} }
-      if (!session) { guest.hidden = false; host.hidden = !id; if (id) await id.renderProfile(host, 'system'); return; }
+      if (!session) { guest.hidden = false; host.hidden = !id; if (id) await id.renderProfile(host, ''); return; }
       guest.hidden = true; host.hidden = false;
-      try { await id.renderProfile(host, profileTabs[sub] || 'system'); } catch (e) { host.textContent = 'Не удалось загрузить профиль. Попробуйте позже.'; }
+      try { await id.renderProfile(host, profileTabs[sub] || ''); } catch (e) { host.textContent = 'Не удалось загрузить профиль. Попробуйте позже.'; }
     }
     if ($('profile-login')) $('profile-login').addEventListener('click', function () { waitID().then(function (id) { if (id) id.openLogin(); }); });
     document.addEventListener('amoore:id-ready', function () { if (current === 'profile') paintProfile(parse(location.hash).sub); });
@@ -104,64 +104,10 @@
     async function loadUser(name) {
       var host = $('user-host'); if (!host) return;
       mountUserSearch();
-      host.textContent = ''; var sk = mk('div', 'skeleton-stack'); sk.appendChild(mk('i')); sk.appendChild(mk('i')); sk.appendChild(mk('i')); host.appendChild(sk);
-      var id = await waitID(), data = null;
-      if (id) { try { var r = await id.sb.rpc('public_profile', { p_username: name }); data = r.data || null; } catch (e) {} }
-      host.textContent = '';
-      document.title = (data ? (data.display_name || '@' + data.username) + ' — amoore' : TITLES.user);
-      if (!data) { host.appendChild(mk('h2', '', 'Профиль не найден')); host.appendChild(mk('p', 'muted', 'Такого пользователя нет или страница скрыта.')); return; }
-      var RU = { super_admin: 'Основатель', admin: 'Администратор', moderator: 'Модератор' };
-      var COL = /^#[0-9a-f]{6}$/i.test(data.avatar_color || '') ? data.avatar_color : '#d4af37';
-      var shown = data.display_name || data.username;
-      host.className = 'glass-card user-card user-public';
-      if (/^https:\/\//.test(data.banner_url || '')) { var bn = mk('div', 'user-banner'); bn.style.backgroundImage = 'url("' + data.banner_url.replace(/"/g, '%22') + '")'; host.appendChild(bn); }
-      else host.appendChild(mk('div', 'user-banner user-banner-def'));
-      var head = mk('div', 'user-head'), info = mk('div', 'user-head-info');
-      if (/^https:\/\//.test(data.avatar_url || '')) { var img = mk('img', 'user-av'); img.alt = ''; img.src = data.avatar_url; head.appendChild(img); }
-      else { var ph = mk('div', 'user-av user-av-ph', String(shown).charAt(0).toUpperCase()); ph.style.background = COL; ph.setAttribute('aria-hidden', 'true'); head.appendChild(ph); }
-      info.appendChild(mk('h2', '', shown));
-      info.appendChild(mk('p', 'user-handle', '@' + data.username));
-      var badge = data.rank_label || RU[data.role];                       // v5.8.0: текстовый бейдж ранга (права от него не зависят)
-      var badgeEl = badge ? mk('span', 'user-badge', badge) : null; if (badgeEl) info.appendChild(badgeEl);
-      var stats = mk('p', 'user-stats', 'Подписчиков: ' + (data.followers || 0) + (data.points != null ? ' · Баллов: ' + data.points : ''));
-      var acts = mk('div', 'user-actions');
-      if (!data.is_me && id) {
-        var fb = mk('button', 'btn btn-primary user-follow', data.is_following ? 'Вы подписаны' : 'Подписаться'); fb.type = 'button';
-        fb.addEventListener('click', async function () {
-          fb.disabled = true;
-          var want = !data.is_following, rr = await id.sb.rpc('follow_user', { p_username: data.username, p_follow: want });
-          fb.disabled = false;
-          if (rr.error) { if (/войдите/i.test(rr.error.message || '')) { id.openLogin('Войдите, чтобы подписаться'); } return; }
-          data.is_following = want; data.followers = (data.followers || 0) + (want ? 1 : -1);
-          fb.textContent = want ? 'Вы подписаны' : 'Подписаться'; stats.textContent = 'Подписчиков: ' + data.followers + (data.points != null ? ' · Баллов: ' + data.points : '');
-        });
-        acts.appendChild(fb);
-      }
-      // v5.8.0: обычная ссылка https://t.me/<username> — открывается и с ПК (tg:// на десктопе не работал)
-      if (/^[A-Za-z0-9_]{4,32}$/.test(data.telegram_username || '')) { var tg = mk('a', 'btn btn-ghost user-tg', 'Написать в Telegram'); tg.href = 'https://t.me/' + data.telegram_username; tg.target = '_blank'; tg.rel = 'noopener'; acts.appendChild(tg); }
-      info.appendChild(stats);
-      if (acts.childNodes.length) info.appendChild(acts);
-      head.appendChild(info); host.appendChild(head);
-      var body = mk('div', 'user-body'); host.appendChild(body);
-      if (data.bio) body.appendChild(mk('p', 'user-bio', data.bio));
-      if (data.created_at) {
-        var d = new Date(data.created_at);
-        var dd = String(d.getDate()).padStart(2, '0');
-        var mm = String(d.getMonth() + 1).padStart(2, '0');
-        var yyyy = d.getFullYear();
-        body.appendChild(mk('p', 'muted user-since', 'На проекте с ' + dd + '.' + mm + '.' + yyyy));
-      }
-      var sites = (data.sites || []).filter(function (s) { return /^https:\/\//i.test(s.url || ''); });
-      if (sites.length) {
-        body.appendChild(mk('h3', '', 'Сайты'));
-        var ul = mk('ul', 'user-sites');
-        sites.forEach(function (s) { var li = document.createElement('li'), a = mk('a', '', s.title || s.url); a.href = s.url; a.target = '_blank'; a.rel = 'noopener nofollow ugc'; li.appendChild(a); ul.appendChild(li); });
-        body.appendChild(ul);
-      }
-      /* пустой блок «Сайты» полностью скрыт — без заглушки */
-          if (id && id.godPanel && (window.amooreProfileCache || {}).role === 'super_admin') host.appendChild(id.godPanel(data.username, function (patch) {
-        if (patch.rank_label !== undefined && badgeEl) badgeEl.textContent = patch.rank_label || RU[data.role] || '';
-      }));
+      var id = await waitID(); if (!id || !id.renderPerson) { host.textContent = 'Профиль сейчас недоступен'; return; }
+      host.className = 'user-public';
+      var data = await id.renderPerson(host, name);
+      document.title = data ? (data.display_name || '@' + data.username) + ' — amoore' : TITLES.user;
     }
     return { go: go, show: show, parse: parse, current: function () { return current; } };
   })();
